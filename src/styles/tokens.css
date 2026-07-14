@@ -1,0 +1,69 @@
+/* ==========================================================================
+   By Hand — night observatory edition
+   Derived from the "By Hand" design language v0.1 (Bayesian lesson):
+   same fonts (Space Grotesk / Manrope), same pigment family, inverted for
+   a night sky. Paper becomes the ink; ink navy becomes the world.
+   ========================================================================== */
+
+:root {
+  /* --- Neutrals (night) ------------------------------------------------ */
+  --night: #0b1220;          /* the sky — darkened from ink #17233B        */
+  --night-raised: #121c30;   /* cards / panels                             */
+  --night-inset: #070d18;    /* instrument wells, eyepiece surround        */
+  --line: #26324a;           /* hairlines (desaturated, low contrast)      */
+  --line-strong: #3a4a68;
+  --paper: #fbf7ef;          /* By Hand paper is now the ink               */
+  --ink-soft: #a8b0c2;       /* secondary text                             */
+  --ink-faint: #77829e;      /* captions, ticks (≥4.5:1 on night)          */
+
+  /* --- Action & guess (carried over, brightened for dark) --------------- */
+  --action: #5b8ef0;         /* from #2F6BE4 */
+  --action-deep: #2f6be4;
+  --action-tint: rgba(47, 107, 228, 0.16);
+  --guess: #f5ce4e;
+  --guess-tint: rgba(245, 206, 78, 0.14);
+
+  /* --- The quantity pigments — load-bearing, fixed everywhere ----------- */
+  /* θ  angular separation — gold: the measured number, the readout        */
+  --theta: #f5ce4e;
+  --theta-bright: #ffdf7a;
+  --theta-tint: rgba(245, 206, 78, 0.14);
+  /* λ  wavelength — coral: the quantity that blurs the giant dish         */
+  --lambda: #ee6c4d;
+  --lambda-bright: #ff8f70;
+  --lambda-tint: rgba(238, 108, 77, 0.15);
+  /* D  aperture — action blue: the one lever that works                   */
+  --aperture: #5b8ef0;
+  --aperture-bright: #8ab2ff;
+  --aperture-tint: rgba(91, 142, 240, 0.16);
+
+  /* --- Support colors ---------------------------------------------------- */
+  --resolved: #2fbd85;       /* from bucket green #12A66B, brightened      */
+  --resolved-tint: rgba(47, 189, 133, 0.14);
+  --merged: #8fa3bd;         /* slate — from true-negative #7C93AD         */
+  --danger: #e0567e;         /* from #C4436A, for delete affordances       */
+
+  /* --- Type --------------------------------------------------------------- */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+
+  /* type scale (By Hand ramp) */
+  --fs-hero: clamp(2.4rem, 6vw, 3.5rem);   /* numeric hero 56/700/-0.03em  */
+  --fs-heading: clamp(1.6rem, 3.4vw, 2rem);/* heading 32/600               */
+  --fs-eyebrow: 0.8125rem;                 /* 13/600/0.22em caps           */
+  --fs-prompt: 1.3125rem;                  /* prompt 21/600/1.5            */
+  --fs-body: 1.0625rem;                    /* body 17/400/1.6              */
+  --fs-caption: 0.875rem;                  /* caption 14/400               */
+  --fs-data: 0.9375rem;                    /* numerals on instruments      */
+
+  /* --- Motion — dots have weight ---------------------------------------- */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-settle: 900ms;
+  --dur-quick: 240ms;
+
+  /* --- Layout ------------------------------------------------------------ */
+  --rail-width: 420px;
+  --content-max: 620px;
+  --radius: 14px;
+  --radius-small: 8px;
+}

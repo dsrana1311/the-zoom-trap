@@ -1,0 +1,527 @@
+@import './tokens.css';
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--action-tint); }
+
+/* ---------- type roles (By Hand ramp) ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--fs-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.prompt {
+  font-family: var(--font-body);
+  font-size: var(--fs-prompt);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--paper);
+}
+.body-copy { color: var(--ink-soft); max-width: 56ch; }
+.caption { font-size: var(--fs-caption); color: var(--ink-faint); }
+.numeric {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* pigment helpers — the quantity grammar */
+.q-theta { color: var(--theta); }
+.q-lambda { color: var(--lambda); }
+.q-aperture { color: var(--aperture-bright); }
+
+/* ==========================================================================
+   Layout — one screen at a time.
+   Fixed places for everything, so the eyes never hunt:
+     · topbar    — where you are (act dots) + what you know (the law card)
+     · step      — ONE idea, ONE interactive thing, centered
+     · stepbar   — the way through: back · count · continue
+   ========================================================================== */
+.stage {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* the lesson never scrolls — every screen must fit */
+}
+
+/* ---- topbar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.55rem clamp(1rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--night) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-acts {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: none;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.law-anchor { display: flex; min-width: 0; }
+/* the help button: one tap from "lost" to "here is the one move" */
+.btn-help {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--dur-quick), color var(--dur-quick);
+}
+.btn-help:hover { border-color: var(--action); color: var(--paper); }
+.btn-help:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+/* ---- the help sheet ---- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 8, 16, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fade-in 250ms var(--ease-settle) both;
+}
+.overlay-card {
+  background: var(--night-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+}
+.overlay-card .recipe { margin-bottom: 0; }
+.overlay-why { max-width: 48ch; }
+.overlay-why b { color: var(--theta-bright); }
+.help-now {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  background: var(--night-inset);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--action);
+  border-radius: var(--radius-small);
+  padding: 0.5rem 0.85rem;
+}
+.help-now-label {
+  font-family: var(--font-display);
+  font-size: 0.6563rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--action);
+  flex: none;
+}
+.help-now-move { font-weight: 600; color: var(--paper); }
+.overlay-close { align-self: flex-end; }
+
+/* ---- a law piece in flight: from the workbench up to the pinned card ---- */
+.law-flight {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  background: var(--night-raised);
+  border: 1px solid var(--theta);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  box-shadow: 0 0 24px rgba(245, 206, 78, 0.3);
+  animation: law-flight 950ms cubic-bezier(0.5, 0, 0.35, 1) both;
+}
+.law-flight .lawcard-eq { animation: none; }
+@keyframes law-flight {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  88% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.5);
+  }
+}
+
+/* ---- the step: story on the left, machine on the right, all in view.
+   Centered via margin:auto, NOT align-items — so if an unusual aspect
+   ratio can't hold the screen, it scrolls from the top instead of
+   clipping unreachably. On the verified 16:9 tiers nothing scrolls. ---- */
+.step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem clamp(1rem, 4vw, 2.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.step-inner {
+  width: 100%;
+  max-width: 1080px;
+  margin: auto; /* centers when it fits; top-aligned + scrollable when not */
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  animation: step-in 480ms var(--ease-settle) both;
+}
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.step-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 560px;
+}
+.step-kicker { margin-bottom: -0.2rem; }
+
+/* text-only screens sit alone in the middle */
+.step-centered .step-inner {
+  grid-template-columns: 1fr;
+  max-width: 660px;
+  justify-items: center;
+}
+.step-centered .step-text { align-items: center; text-align: center; }
+
+/* the lab: the one line rides on top; instrument beside the plot below */
+.step-lab .step-inner {
+  grid-template-columns: 1fr;
+  max-width: 1120px;
+  gap: 0.7rem;
+  align-items: start;
+}
+.step-lab .step-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 1.2rem;
+}
+.step-lab .step-kicker { flex: none; margin: 0; }
+.step-lab .prompt { font-size: 1.0625rem; }
+.step-lab .step-stage { max-width: none; }
+
+/* the intro is its own quiet night sky */
+.intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+.intro-promise { max-width: 44ch; }
+
+/* ---- the workbench: the move, glued to the machine ---- */
+.workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.move-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--paper);
+  background: var(--night-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--action);
+  border-radius: var(--radius-small);
+  padding: 0.5rem 0.85rem;
+  animation: fade-in 500ms var(--ease-settle) both;
+}
+.move-arrow { color: var(--action); flex: none; }
+.move-win {
+  border-left-color: var(--resolved);
+  color: var(--resolved);
+}
+/* the goal gauge on the move line: "tinker until THIS fills" */
+.move-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex: none;
+  align-self: center;
+}
+.goal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+}
+.goal-dot.is-done { background: var(--resolved); border-color: var(--resolved); }
+.move-goal-bar {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--night-inset);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.goal-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--action);
+  transition: width 120ms linear;
+}
+/* the gold hold-bar on the judgment screen: fills toward the edge, in θ's
+   gold, so "hold it steady…" reads as a countdown to the catch */
+.move-goal-gold {
+  border-color: rgba(245, 206, 78, 0.55);
+  box-shadow: 0 0 0 1px rgba(245, 206, 78, 0.15);
+}
+.move-goal-gold .goal-fill { background: var(--theta); }
+
+/* ---- the lab: instrument and plot, side by side ---- */
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.lab-grid .labplot { max-width: 620px; justify-self: center; width: 100%; }
+@media (max-width: 940px) {
+  .lab-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Fit guarantees — nothing on any screen may need a scrollbar.
+   Short viewports trade ornament for room, in two tiers.
+   ========================================================================== */
+@media (max-height: 880px) {
+  .prompt { font-size: 1.125rem; }
+  .instrument { gap: 0.45rem; padding: 0.7rem 0.9rem; }
+  .instrument .skyview { width: 184px !important; height: 184px !important; }
+  .capstone-scope .skyview { width: 216px !important; height: 216px !important; }
+  .xsection svg { height: 38px; }
+  .schematic { max-width: 320px; align-self: center; }
+  .stepbar { padding-top: 0.4rem; padding-bottom: 0.55rem; }
+  .step-inner { gap: clamp(1.2rem, 3vw, 2.5rem); }
+  .lab-grid .labplot { max-width: 540px; }
+  .slope-hero { font-size: clamp(1.7rem, 4.5vw, 2.4rem); }
+}
+@media (max-height: 800px) {
+  .step { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .instrument { gap: 0.4rem; padding: 0.55rem 0.9rem; }
+  .sky-strip { padding: 0.25rem 0.7rem; }
+  .xsection svg { height: 32px; }
+  .instrument .skyview { width: 156px !important; height: 156px !important; }
+  .capstone-scope .skyview { width: 184px !important; height: 184px !important; }
+  .schematic { max-width: 270px; }
+  .moon-facts .chip { font-size: 0.6875rem; }
+  .theta-readout { padding: 0.22rem 0.8rem 0.34rem; }
+  .move-line { padding: 0.35rem 0.75rem; font-size: 0.875rem; }
+  .lab-grid .labplot { max-width: 470px; }
+  .formula { padding: 1rem; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+  .step-lab .prompt { font-size: 0.9375rem; }
+}
+
+/* ---- stepbar ---- */
+.stepbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem clamp(1rem, 4vw, 2.5rem) 0.8rem;
+  background: linear-gradient(transparent, var(--night) 40%);
+  /* the bar floats over content near the fold — only its controls are solid */
+  pointer-events: none;
+}
+.stepbar > * { pointer-events: auto; }
+.stepbar-count { flex: none; letter-spacing: 0.08em; }
+.btn-back { font-size: 0.9375rem; padding: 0.55rem 1.1rem; }
+.btn-back:disabled { opacity: 0.25; }
+.btn-next { min-width: 13.5rem; }
+.btn-next:disabled {
+  opacity: 1;
+  background: transparent;
+  color: var(--ink-faint);
+  border: 1px dashed var(--line-strong);
+}
+/* the door lights up the moment the screen's work is done */
+.btn-next-ready { animation: next-ready 1.6s var(--ease-settle) 2; }
+@keyframes next-ready {
+  0% { box-shadow: 0 0 0 0 rgba(91, 142, 240, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(91, 142, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(91, 142, 240, 0); }
+}
+/* …and if it goes unused past the screen's reading-beat, it calls
+   until it is pressed (must come after .btn-next-ready to win) */
+.btn-next-nudge { animation: next-nudge 1.4s var(--ease-settle) infinite; }
+@keyframes next-nudge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 142, 240, 0.55); }
+  45% {
+    box-shadow: 0 0 0 10px rgba(91, 142, 240, 0);
+    background: var(--aperture-bright);
+    transform: translateY(-1px);
+  }
+}
+.stepbar-end.is-paid { color: var(--resolved); font-weight: 600; }
+
+@media (max-width: 640px) {
+  .stepbar-count { display: none; }
+  .btn-next { min-width: 0; flex: 1; }
+}
+
+/* small screens stack the columns; the step scrolls (phones cannot
+   honestly hold an instrument and its story in 700px) */
+@media (max-width: 900px) {
+  .step-inner { grid-template-columns: 1fr; gap: 1rem; }
+  .step-stage { justify-self: stretch; max-width: none; }
+}
+
+/* ---------- cards & panels ---------- */
+.panel {
+  background: var(--night-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.panel-inset {
+  background: var(--night-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ---------- buttons (By Hand: quiet until they matter) ---------- */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--night);
+  background: var(--action);
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  cursor: pointer;
+  transition: transform var(--dur-quick) var(--ease-settle),
+              background var(--dur-quick), box-shadow var(--dur-quick);
+}
+.btn:hover { background: var(--aperture-bright); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible, .axis-btn:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover { background: var(--night-raised); color: var(--paper); transform: none; }
+.btn-record {
+  background: var(--theta);
+  color: var(--night);
+  box-shadow: 0 0 0 0 rgba(245, 206, 78, 0.4);
+}
+.btn-record:hover { background: var(--theta-bright); }
+
+/* pulse to draw the eye exactly once per new affordance */
+@keyframes soft-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(91, 142, 240, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(91, 142, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(91, 142, 240, 0); }
+}
+.pulse-once { animation: soft-pulse 1.6s var(--ease-settle) 2; }
+
+/* ---------- chips / readouts ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.28em 0.9em;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  background: var(--night-raised);
+}
+.chip-falsecolor {
+  border-color: var(--lambda);
+  color: var(--lambda-bright);
+  background: var(--lambda-tint);
+}
+
+.readout {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .beat { transition: none; }
+  .pulse-once { animation: none; }
+  * { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

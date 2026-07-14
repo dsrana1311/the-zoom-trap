@@ -1,0 +1,465 @@
+/* ==========================================================================
+   The lesson — hero, beats, compare cards, lab, formula, capstone, colophon
+   ========================================================================== */
+
+.page { position: relative; }
+
+/* ---- the intro screen's night sky ---- */
+.stage-intro {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(47, 107, 228, 0.10), transparent),
+    radial-gradient(1.5px 1.5px at 18% 32%, rgba(251,247,239,0.8), transparent),
+    radial-gradient(1px 1px at 74% 18%, rgba(251,247,239,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, rgba(251,247,239,0.5), transparent),
+    radial-gradient(1px 1px at 32% 74%, rgba(251,247,239,0.55), transparent),
+    radial-gradient(1px 1px at 60% 42%, rgba(251,247,239,0.4), transparent);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.hero-sub { max-width: 38ch; font-weight: 500; color: var(--paper); }
+
+/* ---- line helpers ---- */
+.beat-realization { color: var(--paper); }
+.fade-in { animation: fade-in 700ms var(--ease-settle) both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- compare cards (beat 5) ---- */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+.compare-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.compare-specs { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+.compare-note { grid-column: 1 / -1; text-align: center; }
+@media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+
+/* ---- letter → dots bridge (beat 2) ---- */
+.letterdots { margin: 1.2rem 0 0.4rem; }
+.letterdots svg { width: 100%; max-width: 560px; height: auto; display: block; }
+.letterdots figcaption { margin-top: 0.55rem; max-width: 56ch; }
+.letterdots em { color: var(--theta-bright); font-style: normal; }
+.ld-dot { fill: var(--paper); opacity: 0.8; }
+.ld-dot-hot { fill: var(--theta-bright); opacity: 1; }
+.ld-ring { fill: none; stroke: var(--theta); stroke-width: 1.3; stroke-dasharray: 4 3; }
+.ld-cone { stroke: var(--theta); stroke-width: 0.8; stroke-dasharray: 3 4; opacity: 0.45; }
+.ld-big { fill: var(--paper); }
+.ld-angle { stroke: var(--theta); stroke-width: 1; opacity: 0.7; }
+.ld-arc { fill: none; stroke: var(--theta); stroke-width: 1.2; }
+.ld-theta {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--theta-bright);
+}
+.ld-note {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--ink-faint);
+}
+
+/* ---- the wave tank (interlude) ---- */
+.wavetank {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  margin-top: 1.2rem;
+}
+.wavetank-canvas-wrap {
+  position: relative;
+  border-radius: var(--radius-small);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.wavetank canvas { width: 100%; height: auto; display: block; }
+.wavetank-tag {
+  position: absolute;
+  top: 6px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  color: rgba(251, 247, 239, 0.7);
+  pointer-events: none;
+}
+.wavetank-tag-left { left: 10px; }
+.wavetank-tag-right { right: 10px; color: var(--theta-bright); }
+.wavetank-ctls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.2rem;
+}
+@media (max-width: 560px) { .wavetank-ctls { grid-template-columns: 1fr; } }
+.wavetank-readout { text-align: center; color: var(--ink-soft); }
+
+/* ---- the quest line: the question the data is answering right now ---- */
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.6rem;
+  animation: fade-in 600ms var(--ease-settle) both;
+}
+.quest-badge {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid var(--theta);
+  background: var(--theta-tint);
+  color: var(--theta-bright);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.quest-text {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+.quest-done .quest-badge {
+  border-color: var(--resolved);
+  background: var(--resolved-tint);
+  color: var(--resolved);
+}
+.quest-done .quest-text { color: var(--resolved); }
+
+/* ---- the lab coach: the explicit "do THIS now", tinted to match the
+   control it points at (the halo on the instrument wears the same hue) ---- */
+.coach {
+  --coach-color: var(--theta);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--coach-color) 55%, transparent);
+  border-left: 3px solid var(--coach-color);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--coach-color) 12%, transparent);
+  animation: fade-in 400ms var(--ease-settle) both;
+}
+.coach-theta { --coach-color: var(--theta); }
+.coach-aperture { --coach-color: var(--aperture-bright); }
+.coach-lambda { --coach-color: var(--lambda-bright); }
+.coach-record { --coach-color: var(--theta); }
+.coach-badge {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--coach-color);
+  border-radius: 999px;
+  padding: 0.22em 0.7em;
+}
+.coach-text {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.35;
+}
+.coach-point {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--coach-color);
+  white-space: nowrap;
+  animation: coach-point-nudge 1.2s var(--ease-settle) infinite;
+}
+@keyframes coach-point-nudge {
+  0%, 100% { transform: translateX(0); opacity: 0.7; }
+  50% { transform: translateX(-4px); opacity: 1; }
+}
+
+/* ---- the lab recipe: one measurement as three pictures ---- */
+.recipe {
+  display: flex;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin-bottom: 0.7rem;
+}
+.recipe-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  padding: 0.4rem 0.25rem 0.35rem;
+  opacity: 0.5;
+  transition: opacity var(--dur-quick), border-color var(--dur-quick),
+              background var(--dur-quick);
+}
+.recipe-step.is-active {
+  opacity: 1;
+  border-color: var(--theta);
+  background: var(--theta-tint);
+}
+.recipe-arrow { align-self: center; color: var(--ink-faint); flex: none; }
+.recipe-arrow-repeat { letter-spacing: 0.1em; }
+/* the goal tile: not a step — the destination the loop earns */
+.recipe-goal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 1px dashed rgba(245, 206, 78, 0.55);
+  border-radius: var(--radius-small);
+  padding: 0.4rem 0.25rem 0.35rem;
+  background: linear-gradient(rgba(245, 206, 78, 0.02), rgba(245, 206, 78, 0.07));
+}
+.recipe-goal .recipe-label { color: var(--theta); }
+.recipe-glyph { width: 64px; height: 34px; overflow: visible; }
+.recipe-glyph-text {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+}
+.recipe-vary-ring { animation: ring-spin 5s linear infinite; }
+@keyframes ring-spin { to { stroke-dashoffset: -24; } }
+.recipe-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.recipe-step.is-active .recipe-label { color: var(--paper); }
+.recipe-counts { font-size: 0.68rem; color: var(--ink-faint); letter-spacing: 0.04em; }
+
+/* ---- lab plot + earned axis tools ---- */
+.labplot { padding: 0.8rem; margin-top: 1rem; }
+.axis-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+.axis-picker-label { margin-right: 0.15rem; }
+.axis-btn {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--dur-quick), color var(--dur-quick), background var(--dur-quick);
+}
+.axis-btn:hover { border-color: var(--line-strong); color: var(--paper); }
+.axis-btn.is-active {
+  border-color: var(--theta);
+  color: var(--theta-bright);
+  background: var(--theta-tint);
+}
+/* a tool that just got earned announces itself, once */
+.axis-btn.axis-earned { animation: tool-earned 1.6s var(--ease-settle) both; }
+@keyframes tool-earned {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); box-shadow: 0 0 0 0 rgba(245, 206, 78, 0.5); }
+  45% { opacity: 1; transform: none; box-shadow: 0 0 0 7px rgba(245, 206, 78, 0); }
+  100% { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(245, 206, 78, 0); }
+}
+.labplot svg { width: 100%; height: auto; display: block; }
+.plot-grid { stroke: var(--line); stroke-width: 0.7; stroke-dasharray: 2 4; }
+.plot-axis { stroke: var(--line-strong); stroke-width: 1.2; }
+.plot-tick {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  fill: var(--ink-faint);
+}
+.plot-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  fill: var(--ink-soft);
+}
+.plot-label-theta { fill: var(--theta); }
+.plot-fit-label { font-family: var(--font-display); font-size: 10.5px; font-weight: 600; }
+.plot-empty { font-family: var(--font-body); font-size: 13px; fill: var(--ink-faint); font-style: italic; }
+/* the live ghost: the instrument's current setting, not yet data */
+.plot-ghost-dot { fill: none; stroke-width: 1.8; stroke-dasharray: 4 3; opacity: 0.9; }
+.plot-ghost-drop { stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.35; }
+
+.plot-point {
+  cursor: pointer;
+  transition: transform var(--dur-settle) var(--ease-settle);
+}
+.plot-point-halo { fill: transparent; transition: fill 150ms; }
+.plot-point:hover .plot-point-halo { fill: rgba(224, 86, 126, 0.25); }
+.plot-point-drop { animation: point-drop 700ms var(--ease-settle) both; }
+@keyframes point-drop {
+  from { transform: translateY(-26px) scale(0.6); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+.labplot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 0.45rem;
+  min-height: 1.2em;
+}
+.plot-nudge { color: var(--theta); font-style: italic; }
+.labplot-hint { flex: none; }
+
+/* ---- collapse hero (beat 8) ---- */
+.btn-collapse { font-size: 1.1rem; padding: 0.85rem 1.8rem; }
+.collapse-hero { margin-top: 1.2rem; }
+.slope-hero {
+  font-size: clamp(1.9rem, 5.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 0.9rem;
+}
+.slope-value {
+  color: var(--paper);
+  border-bottom: 3px solid var(--theta);
+}
+.slope-approx { color: var(--ink-faint); font-weight: 400; }
+
+/* ---- formula reveal (beat 9) ---- */
+.formula-reveal { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 1.2rem; }
+.formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  padding: 1.6rem 1rem;
+  background: var(--night-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.f-term { animation: fade-in 700ms var(--ease-settle) both; }
+.f-theta { color: var(--theta); animation-delay: 120ms; }
+.f-theta sub { font-size: 0.45em; }
+.f-approx, .f-times { color: var(--ink-faint); font-weight: 400; animation-delay: 400ms; }
+.f-const { color: var(--paper); animation-delay: 650ms; }
+.f-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  animation-delay: 900ms;
+}
+.f-lambda { color: var(--lambda); }
+.f-bar { width: 100%; height: 3px; background: var(--ink-soft); border-radius: 2px; margin: 0.08em 0; }
+.f-D { color: var(--aperture-bright); }
+
+.formula-receipts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+@media (max-width: 560px) { .formula-receipts { grid-template-columns: 1fr; } }
+.receipt {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  padding: 0.8rem 0.95rem;
+  font-size: var(--fs-caption);
+  color: var(--ink-soft);
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.receipt p { margin: 0; }
+.receipt-term {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  flex: none;
+}
+.receipt-theta .receipt-term { color: var(--theta); }
+.receipt-theta { border-color: rgba(245, 206, 78, 0.4); background: var(--theta-tint); }
+.receipt-lambda .receipt-term { color: var(--lambda); }
+.receipt-lambda { border-color: rgba(238, 108, 77, 0.4); background: var(--lambda-tint); }
+.receipt-aperture .receipt-term { color: var(--aperture-bright); }
+.receipt-aperture { border-color: rgba(91, 142, 240, 0.4); background: var(--aperture-tint); }
+.receipt-const .receipt-term { color: var(--paper); }
+
+.formula-details summary {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-caption);
+  color: var(--action);
+  cursor: pointer;
+}
+.formula-details p { margin-top: 0.5rem; color: var(--ink-soft); font-size: var(--fs-caption); max-width: 58ch; }
+
+.naming-line { max-width: 52ch; }
+.eht-calc {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--night-inset);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  padding: 0.7rem 1rem;
+  line-height: 1.7;
+}
+
+/* ---- the puzzle's second thought ---- */
+.prompt-second { color: var(--ink-soft); }
+
+/* ---- capstone (the debt): back to the plaque ---- */
+.capstone-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.capstone-scope .eyepiece-wrap { margin-bottom: 0.2rem; }
+
+/* the payoff, in the story column, once the letters come */
+.debt-payoff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.capstone-eht { max-width: 52ch; }
+.colophon-inline {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  max-width: 52ch;
+}

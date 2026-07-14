@@ -1,0 +1,22 @@
+{
+  "name": "the-zoom-trap",
+  "private": true,
+  "version": "1.0.0",
+  "description": "An interactive lesson on the Rayleigh criterion — earn every symbol in θ ≈ 1.22 λ/D before it is named.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:physics": "node scripts/check-physics.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.61.1",
+    "vite": "^5.4.11"
+  }
+}
